@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  namespace: homework
+  name: cm-homework
+data:
+  data1: "val1"
+  data2: "val2"
+  anyconfig.properties: |
+    ololo
+    trololo
+  file: Hello from configmap

@@ -1,0 +1,34 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  namespace: homework
+  name: nginx-httproute
+spec:
+  parentRefs:
+  - name: nginx-gateway
+  hostnames:
+  - "homework.otus"
+  rules:
+  - matches:
+    - path:
+        type: PathPrefix
+        value: /
+    - path:
+        type: PathPrefix
+        value: /
+    backendRefs:
+    - name: nginx-service
+      port: 80
+  - matches:
+    - path:
+        type: Exact
+        value: /homework
+    filters:
+    - type: URLRewrite
+      urlRewrite:
+        path:
+          type: ReplaceFullPath
+          replaceFullPath: /index.html
+    backendRefs:
+    - name: nginx-service
+      port: 80
